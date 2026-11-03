@@ -3,240 +3,347 @@
   "voice": "Sohee",
   "provider": "Local MLX Audio",
   "model": "Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16",
-  "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요. 대본에 있는 말만 읽으세요. 감탄사나 한숨을 덧붙이지 마세요.",
+  "direction": "밝고 다정한 한국 라디오 진행자의 목소리로 대본만 읽으세요. 편안한 대화 속도와 선명한 발음, 미소가 느껴지는 가벼운 울림으로 말하세요. 문장 끝을 또렷하게 마무리하고 자연스럽게 다음 문장으로 이어가세요.",
   "cues": {
     "welcome": {
-      "text": "안녕하세요. 노루예요. 오늘은 삼청공원까지 가볍게 달려볼까요?",
+      "text": "안녕하세요, 노루예요. 오늘은 어디로 떠나볼까요?",
       "file": "welcome.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "depart": {
-      "text": "삼청공원으로 출발해요. 편안하게 함께 가요.",
+      "text": "좋아요, 출발해요. 함께 가요!",
       "file": "depart.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "pause": {
-      "text": "잠깐 쉬어 갈까요? 저는 여기 있을게요.",
+      "text": "좋아요, 여기서 잠깐 쉬어요.",
       "file": "pause.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "arrive": {
-      "text": "삼청공원에 도착했어요. 오늘의 여정을 남겨 뒀어요.",
-      "file": "arrive.mp3"
+      "text": "목적지에 도착했어요. 오늘의 여정도 잘 남겨 뒀어요.",
+      "file": "arrive.mp3",
+      "temperature": 0.55,
+      "seed": 29
     },
     "yard": {
-      "text": "마당에 왔어요. 잠시 쉬어 가요.",
+      "text": "마당에 왔어요. 친구들에게 인사해 볼까요?",
       "file": "yard.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "friend_noru": {
       "text": "모리가 함께해요.",
       "file": "friend_noru.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "friend_rabbit": {
       "text": "달리가 놀러 왔어요.",
       "file": "friend_rabbit.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "friend_seed": {
-      "text": "숲 정령 솔솔이가 함께해요.",
+      "text": "솔솔이도 우리와 함께 가요.",
       "file": "friend_seed.mp3",
-      "direction": "차분하고 부드러운 한국 라디오 진행자의 목소리로 대본만 또렷하게 읽으세요. 편안한 중저음으로, 자연스러운 대화 속도로 말하세요.",
-      "temperature": 0.4,
-      "seed": 47
+      "temperature": 0.55,
+      "seed": 37
     },
     "friend_snow": {
       "text": "눈꽃 노루 설이가 함께해요.",
       "file": "friend_snow.mp3",
-      "direction": "차분하고 부드러운 한국 라디오 진행자의 목소리로 대본만 또렷하게 읽으세요. 편안한 중저음으로, 자연스러운 대화 속도로 말하세요.",
-      "temperature": 0.4,
-      "trimStart": 1.38
+      "temperature": 0.55,
+      "seed": 29
     },
     "friend_unicorn": {
       "text": "루미가 마당에 놀러 왔어요.",
       "file": "friend_unicorn.mp3",
-      "direction": "차분하고 부드러운 한국 라디오 진행자의 목소리로 대본만 또렷하게 읽으세요. 편안한 중저음으로, 자연스러운 대화 속도로 말하세요.",
-      "temperature": 0.4
+      "temperature": 0.55,
+      "seed": 29
     },
     "friend_squirrel": {
       "text": "도토가 놀러 왔어요.",
       "file": "friend_squirrel.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "friend_flying": {
       "text": "나래가 함께해요.",
       "file": "friend_flying.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "already": {
       "text": "우리 마당에서 쉬고 있는 친구예요.",
       "file": "already.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "far": {
       "text": "아직 조금 멀리 있네요. 가까워지면 다시 만나요.",
       "file": "far.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "none": {
       "text": "가까운 친구는 아직 없네요. 조금 더 가 볼까요?",
       "file": "none.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "restricted": {
       "text": "자세한 이야기는 차를 세운 뒤에 나눠요.",
       "file": "restricted.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "unmute": {
       "text": "좋아요. 제가 곁에서 안내할게요.",
       "file": "unmute.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "help": {
       "text": "출발해, 잠깐 쉬자, 마당 열어 줘. 편하게 말해 주세요.",
       "file": "help.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "retry": {
       "text": "잘 듣지 못했어요. 한 번 더 말씀해 주실래요?",
       "file": "retry.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_up": {
       "text": "레벨이 올랐어요. 함께한 시간이 쌓이고 있네요.",
       "file": "level_up.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "profile": {
       "text": "함께한 길을 차곡차곡 모았어요. 자세한 기록은 정차 후에 살펴봐요.",
       "file": "profile.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "offline": {
       "text": "지금은 마당에서 쉬어 가요. 연결되면 다시 떠나요.",
       "file": "offline.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_1": {
       "text": "지금은 레벨 일이에요.",
       "file": "level_1.mp3",
-      "direction": "차분하고 부드러운 한국 라디오 진행자의 목소리로 대본만 또렷하게 읽으세요. 편안한 중저음으로, 자연스러운 대화 속도로 말하세요.",
-      "temperature": 0.4
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_2": {
       "text": "레벨 이까지 왔어요.",
-      "file": "level_2.mp3"
+      "file": "level_2.mp3",
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_3": {
       "text": "레벨 삼까지 왔어요.",
-      "file": "level_3.mp3"
+      "file": "level_3.mp3",
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_4": {
       "text": "레벨 사까지 왔어요.",
-      "file": "level_4.mp3"
+      "file": "level_4.mp3",
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_5": {
       "text": "지금은 레벨 오예요.",
       "file": "level_5.mp3",
-      "direction": "차분하고 부드러운 한국 라디오 진행자의 목소리로 대본만 또렷하게 읽으세요. 편안한 중저음으로, 자연스러운 대화 속도로 말하세요.",
-      "temperature": 0.4
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_6": {
       "text": "레벨 육까지 왔어요.",
-      "file": "level_6.mp3"
+      "file": "level_6.mp3",
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_7": {
       "text": "레벨 칠까지 왔어요.",
-      "file": "level_7.mp3"
+      "file": "level_7.mp3",
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_8": {
       "text": "레벨 팔까지 왔어요.",
-      "file": "level_8.mp3"
+      "file": "level_8.mp3",
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_9": {
       "text": "레벨 구까지 왔어요.",
-      "file": "level_9.mp3"
+      "file": "level_9.mp3",
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_10": {
       "text": "레벨 십까지 왔어요.",
-      "file": "level_10.mp3"
+      "file": "level_10.mp3",
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_11": {
       "text": "레벨 십일까지 왔어요.",
-      "file": "level_11.mp3"
+      "file": "level_11.mp3",
+      "temperature": 0.55,
+      "seed": 29
     },
     "level_12": {
       "text": "레벨 십이까지 왔어요.",
-      "file": "level_12.mp3"
+      "file": "level_12.mp3",
+      "temperature": 0.55,
+      "seed": 29
     },
     "count_0": {
       "text": "아직 만난 친구는 없어요.",
       "file": "count_0.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "count_1": {
       "text": "친구 한 마리가 함께하고 있어요.",
       "file": "count_1.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "count_2": {
       "text": "친구 두 마리가 함께하고 있어요.",
       "file": "count_2.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "count_3": {
       "text": "친구 세 마리가 함께하고 있어요.",
       "file": "count_3.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "count_4": {
       "text": "친구 네 마리가 함께하고 있어요.",
       "file": "count_4.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "count_5": {
       "text": "친구 다섯 마리가 함께하고 있어요.",
       "file": "count_5.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "count_6": {
       "text": "친구 여섯 마리가 함께하고 있어요.",
       "file": "count_6.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "count_7": {
       "text": "친구 일곱 마리가 모두 함께하고 있어요.",
       "file": "count_7.mp3",
-      "direction": "차분하고 따뜻한 한국 라디오 진행자의 목소리로 자연스럽게 말하세요. 편안한 중저음, 또렷한 발음, 부드러운 문장 끝. 평소 대화하는 속도로 문장을 연결하고 문장 사이에는 짧게 숨을 고르세요. 과장하거나 속삭이지 마세요."
+      "temperature": 0.55,
+      "seed": 29
     },
     "nav_left": {
       "text": "다음 길에서 왼쪽으로 돌아요.",
       "file": "nav_left.mp3",
-      "direction": "차분하고 부드러운 한국 라디오 진행자의 목소리로 대본만 또렷하게 읽으세요. 편안한 중저음으로, 자연스러운 대화 속도로 말하세요.",
-      "temperature": 0.4
+      "temperature": 0.55,
+      "seed": 29
     },
     "nav_right": {
       "text": "다음 길에서 오른쪽으로 돌아요.",
       "file": "nav_right.mp3",
-      "direction": "차분하고 부드러운 한국 라디오 진행자의 목소리로 대본만 또렷하게 읽으세요. 편안한 중저음으로, 자연스러운 대화 속도로 말하세요.",
-      "temperature": 0.4
+      "temperature": 0.55,
+      "seed": 29
     },
     "nav_straight": {
       "text": "지금 길을 따라 곧장 가요.",
       "file": "nav_straight.mp3",
-      "direction": "차분하고 부드러운 한국 라디오 진행자의 목소리로 대본만 또렷하게 읽으세요. 편안한 중저음으로, 자연스러운 대화 속도로 말하세요.",
-      "temperature": 0.4
+      "temperature": 0.55,
+      "seed": 29
     },
     "nav_arrive": {
-      "text": "목적지까지 이 길을 따라가요.",
+      "text": "이제 목적지가 가까워요. 조금만 더 가요.",
       "file": "nav_arrive.mp3",
-      "direction": "차분하고 부드러운 한국 라디오 진행자의 목소리로 대본만 또렷하게 읽으세요. 편안한 중저음으로, 자연스러운 대화 속도로 말하세요.",
-      "temperature": 0.4
+      "temperature": 0.55,
+      "seed": 37
+    },
+    "searching": {
+      "text": "좋아요. 갈 곳을 찾아볼게요.",
+      "file": "searching.mp3",
+      "temperature": 0.55,
+      "seed": 29
+    },
+    "search_found": {
+      "text": "찾았어요. 원하는 장소의 번호를 말씀해 주세요.",
+      "file": "search_found.mp3",
+      "temperature": 0.55,
+      "seed": 29
+    },
+    "search_empty": {
+      "text": "아직 찾지 못했어요. 지역과 장소 이름을 함께 말씀해 주세요.",
+      "file": "search_empty.mp3",
+      "temperature": 0.55,
+      "seed": 29
+    },
+    "route_ready": {
+      "text": "길을 찾았어요. 준비되면 출발해요.",
+      "file": "route_ready.mp3",
+      "temperature": 0.55,
+      "seed": 29
+    },
+    "route_error": {
+      "text": "길을 불러오지 못했어요. 잠시 후 다시 찾아볼까요?",
+      "file": "route_error.mp3",
+      "temperature": 0.55,
+      "seed": 29
+    },
+    "destination_prompt": {
+      "text": "어디로 갈까요? 장소 이름을 말씀해 주세요.",
+      "file": "destination_prompt.mp3",
+      "temperature": 0.55,
+      "seed": 29
+    },
+    "search_cancel": {
+      "text": "좋아요. 지금 길을 그대로 둘게요.",
+      "file": "search_cancel.mp3",
+      "temperature": 0.55,
+      "seed": 29
+    },
+    "origin_selected": {
+      "text": "출발지를 정했어요. 이제 어디로 갈까요?",
+      "file": "origin_selected.mp3",
+      "temperature": 0.55,
+      "seed": 29
+    },
+    "nav_roundabout": {
+      "file": "nav_roundabout.mp3",
+      "text": "교차로를 돌아서 안내된 출구로 나가요.",
+      "temperature": 0.55,
+      "seed": 37
+    },
+    "nav_uturn": {
+      "file": "nav_uturn.mp3",
+      "text": "앞에서 유턴이에요. 주변을 살피며 천천히 돌아가요.",
+      "temperature": 0.55,
+      "seed": 29
     }
   },
   "license": "Apache-2.0",
   "modelRevision": "52f4770fd9726457eae3d3b6aa92047a25a10776",
-  "sampleRate": 48000
+  "sampleRate": 48000,
+  "revision": "bright-20261103"
 }

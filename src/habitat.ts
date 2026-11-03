@@ -1,7 +1,7 @@
 import type {Coordinate} from './domain.ts';
 export type Point=[number,number];
 export type Polygon=Point[][];
-export interface ObstacleMap {type:string;features:{geometry:{type:string;coordinates:any};properties?:{kind?:string;halfWidth?:number;class?:string}}[];metadata:{bounds:number[]};}
+export interface ObstacleMap {type:string;features:{geometry:{type:string;coordinates:any};properties?:{kind?:string;halfWidth?:number;class?:string}}[];metadata:{bounds:number[];coverage?:Coordinate[]};}
 const circumference=2*Math.PI*6371008.8;
 const mercatorY=(lat:number)=>(180-180/Math.PI*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360)))/360;
 // Use the map's Mercator scale for the route, models, and obstacle footprints.
@@ -31,6 +31,7 @@ export function makeHabitat(data:ObstacleMap,anchor:Coordinate,route:Coordinate[
  const polygons:Polygon[]=data.features.filter(f=>f.properties?.kind!=='road').flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[]).map((p:number[][][])=>p.map(r=>r.map(c=>localPoint(c as Coordinate,anchor))));
  const cells=new Map<string,number[]>(),cellSize=40;
  polygons.forEach((p,i)=>{const xs=p[0].map(v=>v[0]),ys=p[0].map(v=>v[1]);for(let x=Math.floor(Math.min(...xs)/cellSize);x<=Math.floor(Math.max(...xs)/cellSize);x++)for(let y=Math.floor(Math.min(...ys)/cellSize);y<=Math.floor(Math.max(...ys)/cellSize);y++){const key=`${x},${y}`;if(!cells.has(key))cells.set(key,[]);cells.get(key)!.push(i);}});
+ const coverage=data.metadata.coverage?.map(p=>localPoint(p,anchor));
  const [west,south,east,north]=data.metadata.bounds,[left,top]=localPoint([west,north],anchor),[right,bottom]=localPoint([east,south],anchor),roads=makeRoadGuard(data,anchor,route);
- return {polygons,roads,roadClear:roads.clear,clear:(p:Point,r:number)=>{if(p[0]-r<=left||p[0]+r>=right||p[1]-r<=top||p[1]+r>=bottom)return false;const ids=new Set<number>();for(let x=Math.floor((p[0]-r)/cellSize);x<=Math.floor((p[0]+r)/cellSize);x++)for(let y=Math.floor((p[1]-r)/cellSize);y<=Math.floor((p[1]+r)/cellSize);y++)cells.get(`${x},${y}`)?.forEach(id=>ids.add(id));return ![...ids].some(id=>circleHitsPolygon(p,r,polygons[id]));}};
+ return {polygons,roads,roadClear:roads.clear,clear:(p:Point,r:number)=>{if(coverage&&(!insideRing(p,coverage)||coverage.some((a,i)=>segmentDistance(p,a,coverage[(i+1)%coverage.length])<=r)))return false;if(p[0]-r<=left||p[0]+r>=right||p[1]-r<=top||p[1]+r>=bottom)return false;const ids=new Set<number>();for(let x=Math.floor((p[0]-r)/cellSize);x<=Math.floor((p[0]+r)/cellSize);x++)for(let y=Math.floor((p[1]-r)/cellSize);y<=Math.floor((p[1]+r)/cellSize);y++)cells.get(`${x},${y}`)?.forEach(id=>ids.add(id));return ![...ids].some(id=>circleHitsPolygon(p,r,polygons[id]));}};
 }

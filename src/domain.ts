@@ -9,7 +9,7 @@ export const FRIENDS = [
   { id:'flying' as const, name:'나래', kind:'하늘 날다람쥐', note:'바람에 몸을 맡기면 새로운 풍경이 보여요.', color:'#b6b9c7', habitat:'삼청공원 하늘', at:0.88, xp:80 },
 ];
 export interface Capture { id:Species; date:string; place:string; }
-export interface Trip { id:string; date:string; distanceKm:number; minutes:number; friends:number; }
+export interface Trip { id:string; date:string; distanceKm:number; minutes:number; friends:number; start?:string; destination?:string; }
 export interface Profile { version:1; profileId:string; name:string; xp:number; captures:Capture[]; trips:Trip[]; autoCollect:boolean; voice:boolean; }
 const validProfileId=(id:unknown):id is string=>typeof id==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
 export const freshProfile = ():Profile => ({version:1,profileId:crypto.randomUUID(),name:'숲길 여행자',xp:0,captures:[],trips:[],autoCollect:true,voice:true});
@@ -21,7 +21,7 @@ export function parseProfile(raw:string|null):Profile {
     if(p.version!==1 || typeof p.name!=='string' || !Number.isFinite(p.xp) || p.xp<0 || !Array.isArray(p.captures)||!Array.isArray(p.trips))return freshProfile();
     const ids=new Set<string>();
     const captures=p.captures.filter((c:Capture)=>{if(!FRIENDS.some(f=>f.id===c.id)||ids.has(c.id)||typeof c.date!=='string'||typeof c.place!=='string')return false;ids.add(c.id);return true;});
-    const trips=p.trips.filter((t:Trip)=>typeof t.id==='string'&&typeof t.date==='string'&&Number.isFinite(t.distanceKm)&&t.distanceKm>=0&&Number.isFinite(t.minutes)&&t.minutes>=0&&Number.isFinite(t.friends)).slice(-100);
+    const trips=p.trips.filter((t:Trip)=>t&&typeof t.id==='string'&&typeof t.date==='string'&&Number.isFinite(t.distanceKm)&&t.distanceKm>=0&&Number.isFinite(t.minutes)&&t.minutes>=0&&Number.isFinite(t.friends)).slice(-100).map((t:Trip)=>{const safe={...t};for(const k of ['start','destination'] as const){if(typeof t[k]==='string')safe[k]=t[k]!.slice(0,200);else delete safe[k];}return safe;});
     return {version:1,profileId:validProfileId(p.profileId)?p.profileId:crypto.randomUUID(),name:p.name.slice(0,20)||'숲길 여행자',xp:Math.min(p.xp,100000),captures,trips,autoCollect:p.autoCollect!==false,voice:p.voice!==false};
   }catch{return freshProfile();}
 }
@@ -34,13 +34,13 @@ export function importProfile(raw:string):Profile {
   if(p.profileId!==undefined&&!validProfileId(p.profileId))throw invalid();
   const ids=new Set<string>(),trips=new Set<string>();
   for(const c of p.captures){if(!c||!FRIENDS.some(f=>f.id===c.id)||ids.has(c.id)||!date(c.date)||typeof c.place!=='string')throw invalid();ids.add(c.id);}
-  for(const t of p.trips){if(!t||typeof t.id!=='string'||!t.id||trips.has(t.id)||!date(t.date)||!Number.isFinite(t.distanceKm)||t.distanceKm<0||!Number.isFinite(t.minutes)||t.minutes<0||!Number.isInteger(t.friends)||t.friends<0||t.friends>FRIENDS.length)throw invalid();trips.add(t.id);}
+  for(const t of p.trips){if(!t||typeof t.id!=='string'||!t.id||trips.has(t.id)||!date(t.date)||!Number.isFinite(t.distanceKm)||t.distanceKm<0||!Number.isFinite(t.minutes)||t.minutes<0||!Number.isInteger(t.friends)||t.friends<0||t.friends>FRIENDS.length)throw invalid();if([t.start,t.destination].some(v=>v!==undefined&&(typeof v!=='string'||v.length>200)))throw invalid();trips.add(t.id);}
   return parseProfile(raw);
 }
-export function collect(profile:Profile,id:Species):Profile {
+export function collect(profile:Profile,id:Species,place?:string):Profile {
   const friend=FRIENDS.find(f=>f.id===id)!;
   if(profile.captures.some(c=>c.id===id))return profile;
-  return {...profile,xp:profile.xp+friend.xp,captures:[...profile.captures,{id,date:new Date().toISOString(),place:friend.habitat}]};
+  return {...profile,xp:profile.xp+friend.xp,captures:[...profile.captures,{id,date:new Date().toISOString(),place:place||friend.habitat}]};
 }
 export function completeTrip(profile:Profile,trip:Trip):Profile {
   if(profile.trips.some(t=>t.id===trip.id))return profile;
@@ -65,7 +65,7 @@ export function parseCommand(text:string):Command {
 export type Coordinate=[number,number];
 export function routeLengths(points:Coordinate[]) {const result=[0];for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];result.push(result[i-1]+Math.hypot((b[0]-a[0])*Math.cos(a[1]*Math.PI/180),b[1]-a[1]));}return result;}
 export function positionOnRoute(points:Coordinate[],lengths:number[],progress:number):Coordinate {
- const d=Math.max(0,Math.min(1,progress))*lengths[lengths.length-1];let i=1;while(i<lengths.length-1&&lengths[i]<d)i++;const part=(d-lengths[i-1])/(lengths[i]-lengths[i-1]||1);return [points[i-1][0]+(points[i][0]-points[i-1][0])*part,points[i-1][1]+(points[i][1]-points[i-1][1])*part];
+ const d=Math.max(0,Math.min(1,progress))*lengths[lengths.length-1];let low=1,high=lengths.length-1;while(low<high){const mid=(low+high)>>1;if(lengths[mid]<d)low=mid+1;else high=mid;}const i=low;const part=(d-lengths[i-1])/(lengths[i]-lengths[i-1]||1);return [points[i-1][0]+(points[i][0]-points[i-1][0])*part,points[i-1][1]+(points[i][1]-points[i-1][1])*part];
 }
 
-export function advanceDrive(progress:number,elapsedSeconds:number,visible=true){return visible?Math.min(1,progress+Math.max(0,Math.min(.05,elapsedSeconds))/48):progress;}
+export function advanceDrive(progress:number,elapsedSeconds:number,visible=true,duration=48){return visible?Math.min(1,progress+Math.max(0,Math.min(.05,elapsedSeconds))/Math.max(1,duration)):progress;}

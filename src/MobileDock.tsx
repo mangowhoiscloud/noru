@@ -1,7 +1,9 @@
-import {CrosshairSimple,MapTrifold,Tree,User,Microphone,Play,ArrowCounterClockwise} from '@phosphor-icons/react';
+import {MagnifyingGlass,CrosshairSimple,MapTrifold,Tree,User,Microphone,Play,ArrowCounterClockwise} from '@phosphor-icons/react';
 
+import type {RoutePlan} from './routePlan';
 type Destination='journey'|'collection'|'profile';
 interface Props {
+ route:RoutePlan;onSearch:()=>void;
  offline?:boolean;
  completed:boolean;
  progress:number;
@@ -15,12 +17,12 @@ interface Props {
  onRecenter:()=>void;
 }
 
-export default function MobileDock({offline=false,completed,progress,captures,listening,panel,onOpen,onMap,onStart,onVoice,onRecenter}:Props){
+export default function MobileDock({route,onSearch,offline=false,completed,progress,captures,listening,panel,onOpen,onMap,onStart,onVoice,onRecenter}:Props){
  return <>
-  {!offline&&<><button className="mobile-recenter icon-button" aria-label="현재 위치로 돌아가기" onClick={onRecenter}><CrosshairSimple size={24}/></button>
+  {!offline&&<><button className="mobile-destination" onClick={onSearch} aria-label="목적지 찾기"><MagnifyingGlass size={21}/>어디로 갈까요?</button><button className="mobile-recenter icon-button" aria-label="현재 위치로 돌아가기" onClick={onRecenter}><CrosshairSimple size={24}/></button>
   <section className="mobile-journey" aria-label="오늘의 여정">
    <button className="mobile-journey-summary" aria-label="여정 자세히 보기" onClick={()=>onOpen('journey')}>
-    <span><strong>{completed?'삼청공원에 도착했어요':'삼청공원 숲길'}</strong><small>{completed?'오늘의 만남을 마당에서 이어가요':progress>0?`여정 ${Math.round(progress*100)}% · 잠시 쉬는 중`:'안국 출발 · 2.3km · 48초 모의 주행'}</small></span>
+    <span><strong>{completed?`${route.destination.name}에 도착했어요`:route.destination.name}</strong><small>{completed?'오늘의 만남을 마당에서 이어가요':progress>0?`여정 ${Math.round(progress*100)}% · 잠시 쉬는 중`:`${route.start.name} 출발 · ${(route.distance/1000).toFixed(1)}km · ${route.demoSeconds}초 시연`}</small></span>
     <span className="journey-more">상세</span>
    </button>
    <button className="primary-button" onClick={onStart}>{completed?<ArrowCounterClockwise size={20}/>:<Play size={18} weight="fill"/>}{completed?'다시 떠나기':progress>0?'드라이브 이어가기':'드라이브 시작'}</button>
