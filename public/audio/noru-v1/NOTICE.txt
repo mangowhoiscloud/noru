@@ -1,0 +1,11 @@
+Noru Korean voice guidance
+
+These audio clips were synthesized locally for Noru using the Sohee preset
+of Qwen3-TTS-12Hz-1.7B-CustomVoice, through MLX Audio 0.6.4.
+The voice is AI-generated. It does not impersonate a named radio presenter.
+
+Original model: https://github.com/QwenLM/Qwen3-TTS
+MLX model: https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16
+Model license: Apache-2.0. Model weights and Pleos proprietary assets are not distributed here.
+
+Scripts, selected synthesis settings and filenames are listed in manifest.json.

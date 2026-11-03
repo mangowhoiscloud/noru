@@ -4,7 +4,9 @@ import {fileURLToPath} from 'node:url';
 
 const root=new URL('../',import.meta.url),dist=new URL('dist/',root);
 const assets=(await readdir(new URL('assets/',dist))).filter(f=>/\.(js|css|woff2?)$/.test(f)).map(f=>`/assets/${f}`);
-const core=['/index.html','/manifest.webmanifest','/fonts/GowunDodum-Regular.woff2','/research.html',...(await readdir(new URL('icons/',dist))).map(f=>`/icons/${f}`),...assets].sort();
+const voice=JSON.parse(await readFile(new URL('audio/noru-v1/manifest.json',dist),'utf8'));
+const audio=['/audio/noru-v1/manifest.json',...Object.values(voice.cues).map(c=>`/audio/noru-v1/${c.file}`)];
+const core=['/index.html','/manifest.webmanifest','/fonts/GowunDodum-Regular.woff2','/research.html',...(await readdir(new URL('icons/',dist))).map(f=>`/icons/${f}`),...assets,...audio].sort();
 const hash=createHash('sha256');
 for(const path of core){hash.update(path);hash.update(await readFile(new URL(`.${path}`,dist)));}
 const template=await readFile(new URL('scripts/sw-template.js',root),'utf8');

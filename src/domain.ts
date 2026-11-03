@@ -51,7 +51,7 @@ export function parseCommand(text:string):Command {
  const s=text.replace(/\s/g,'');
  if(/음성켜|소리켜|안내켜/.test(s))return 'unmute';
  if(/조용|음소거|소리꺼|안내꺼/.test(s))return 'mute';
- if(/멈|정차|일시정지|중지/.test(s))return 'stop';
+ if(/멈|정차|일시정지|중지|쉬자|쉬어|쉬고|출발하지마|시작하지마|가지마/.test(s))return 'stop';
  if(/시작|출발|계속|공원.*가|드라이브/.test(s))return 'start';
  if(/잡아|포획|수집해|기록해|친구.*저장/.test(s))return 'collect';
  if(/프로필|내기록|주행기록/.test(s))return 'profile';
