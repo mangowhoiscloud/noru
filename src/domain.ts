@@ -46,12 +46,13 @@ export function completeTrip(profile:Profile,trip:Trip):Profile {
   if(profile.trips.some(t=>t.id===trip.id))return profile;
   return {...profile,xp:profile.xp+120,trips:[...profile.trips,trip].slice(-100)};
 }
-export type Command='start'|'stop'|'collect'|'profile'|'collection'|'status'|'mute'|'unmute'|'map'|'help'|'unknown';
+export type Command='start'|'stop'|'collect'|'profile'|'collection'|'status'|'navigation'|'mute'|'unmute'|'map'|'help'|'unknown';
 export function parseCommand(text:string):Command {
  const s=text.replace(/\s/g,'');
  if(/음성켜|소리켜|안내켜/.test(s))return 'unmute';
  if(/조용|음소거|소리꺼|안내꺼/.test(s))return 'mute';
  if(/멈|정차|일시정지|중지|쉬자|쉬어|쉬고|출발하지마|시작하지마|가지마/.test(s))return 'stop';
+ if(/다음길|다음회전|어느쪽|경로|길안내|얼마나남/.test(s))return 'navigation';
  if(/시작|출발|계속|공원.*가|드라이브/.test(s))return 'start';
  if(/잡아|포획|수집해|기록해|친구.*저장/.test(s))return 'collect';
  if(/프로필|내기록|주행기록/.test(s))return 'profile';

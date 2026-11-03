@@ -31,6 +31,7 @@ public class MainActivity extends Activity {
  private TextToSpeech tts;
  private ai.pleos.playground.tts.TextToSpeech pleosTts;
  private ai.pleos.playground.stt.SpeechToText pleosStt;
+ private NoruNavigation navigation;
  private boolean pleosTtsReady=false,pleosSttReady=false,listening=false,spoken=false;
  private int speechGeneration=0;
  private boolean ttsReady=false, ready=false;
@@ -44,11 +45,12 @@ public class MainActivity extends Activity {
   web.setWebChromeClient(new WebChromeClient(){@Override public boolean onConsoleMessage(ConsoleMessage m){Log.i("NoruWeb",m.message());return true;}});
   web.setWebViewClient(new WebViewClient(){
    @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return !trusted(r.getUrl());}
-   @Override public void onPageFinished(WebView v,String url){ready=trusted(Uri.parse(url));sendVehicle();}
+   @Override public void onPageFinished(WebView v,String url){ready=trusted(Uri.parse(url));sendVehicle();if(ready&&navigation!=null)navigation.requestState();}
    @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame())Log.e("NoruWeb","Page load failed "+e.getErrorCode());}
   });
   tts=new TextToSpeech(this,status->{if(status==TextToSpeech.SUCCESS){int result=tts.setLanguage(Locale.KOREAN);ttsReady=result>=0;Log.i("NoruVoice","TTS ready="+ttsReady);}else Log.w("NoruVoice","TTS initialization failed");});
   initializePleosSpeech();
+  navigation=new NoruNavigation(this,handler,stateSnapshot->{if(ready&&web!=null)web.evaluateJavascript("window.dispatchEvent(new CustomEvent('noru:navigation',{detail:"+stateSnapshot.toString()+"}))",null);});
   try{car=Car.createCar(this,handler,Car.CAR_WAIT_TIMEOUT_DO_NOT_WAIT,(c,connected)->{if(connected){properties=(CarPropertyManager)c.getCarManager(Car.PROPERTY_SERVICE);restrictions=(CarUxRestrictionsManager)c.getCarManager(Car.CAR_UX_RESTRICTION_SERVICE);}else{properties=null;restrictions=null;}sendVehicle();});}catch(Exception e){Log.w("NoruCar","Vehicle signals unavailable");}
   web.loadUrl("https://noru.mangowhois.ai");handler.post(poll);
   if(checkSelfPermission("android.car.permission.CAR_SPEED")!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{"android.car.permission.CAR_SPEED"},43);
@@ -68,6 +70,7 @@ public class MainActivity extends Activity {
  }
  private void voiceError(String message){handler.post(()->{if(ready)web.evaluateJavascript("window.noruVoiceError?.("+JSONObject.quote(message)+")",null);});}
  public class VoiceBridge {
+  @JavascriptInterface public void requestNavigationState(){handler.post(()->{if(ready&&navigation!=null)navigation.requestState();});}
   @JavascriptInterface public void speak(String text){handler.post(()->{if(!ready||text==null||text.length()>500)return;speakResult(text);});}
   @JavascriptInterface public void stopListening(){handler.post(()->{stopRecognition();});}
   @JavascriptInterface public void listen(){handler.post(()->{if(!ready)return;if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},42);return;}beginListening();});}
@@ -127,5 +130,5 @@ public class MainActivity extends Activity {
  @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] grants){super.onRequestPermissionsResult(request,permissions,grants);if(request==42){if(grants.length>0&&grants[0]==PackageManager.PERMISSION_GRANTED)beginListening();else voiceError("마이크 사용이 허용되지 않았어요.");}}
  @Override protected void onPause(){super.onPause();stopRecognition();stopSpeech();web.onPause();}
  @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
- @Override protected void onDestroy(){ready=false;handler.removeCallbacksAndMessages(null);if(recognizer!=null)recognizer.destroy();if(tts!=null)tts.shutdown();if(pleosTts!=null){pleosTts.removeEventListener(pleosTtsListener);pleosTts.release();}if(pleosStt!=null){pleosStt.removeListener(pleosSttListener);pleosStt.release();}if(car!=null)car.disconnect();web.removeJavascriptInterface("NoruNative");web.destroy();super.onDestroy();}
+ @Override protected void onDestroy(){ready=false;if(navigation!=null)navigation.close();handler.removeCallbacksAndMessages(null);if(recognizer!=null)recognizer.destroy();if(tts!=null)tts.shutdown();if(pleosTts!=null){pleosTts.removeEventListener(pleosTtsListener);pleosTts.release();}if(pleosStt!=null){pleosStt.removeListener(pleosSttListener);pleosStt.release();}if(car!=null)car.disconnect();web.removeJavascriptInterface("NoruNative");web.destroy();super.onDestroy();}
 }

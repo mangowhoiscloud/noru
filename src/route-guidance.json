@@ -1,0 +1,127 @@
+{
+  "source": "OSRM / OpenStreetMap",
+  "fetchedAt": "2026-11-03",
+  "routeSha256": "7e5b671c424f2a5df35089c6b83a344fc094a4da976b13810824630738e40c7b",
+  "maximumGeometryDeviationM": 0,
+  "distance": 2343.2,
+  "duration": 288.6,
+  "steps": [
+    {
+      "id": 0,
+      "at": 0,
+      "road": "율곡로",
+      "action": "depart",
+      "modifier": "",
+      "coordinate": [
+        126.985204,
+        37.576371
+      ],
+      "distanceAt": 0,
+      "elapsedSeconds": 0
+    },
+    {
+      "id": 1,
+      "at": 0.043397316542657646,
+      "road": "북촌로",
+      "action": "left",
+      "modifier": "left",
+      "coordinate": [
+        126.986196,
+        37.576837
+      ],
+      "distanceAt": 101.9,
+      "elapsedSeconds": 15.3
+    },
+    {
+      "id": 2,
+      "at": 0.16760714816733452,
+      "road": "북촌로5길",
+      "action": "left",
+      "modifier": "slight left",
+      "coordinate": [
+        126.985,
+        37.579262
+      ],
+      "distanceAt": 392.70000000000005,
+      "elapsedSeconds": 41.5
+    },
+    {
+      "id": 3,
+      "at": 0.2725259485200071,
+      "road": "북촌로5가길",
+      "action": "right",
+      "modifier": "right",
+      "coordinate": [
+        126.982252,
+        37.579586
+      ],
+      "distanceAt": 639.2,
+      "elapsedSeconds": 78.9
+    },
+    {
+      "id": 4,
+      "at": 0.31351487430028807,
+      "road": "북촌로5가길",
+      "action": "right",
+      "modifier": "right",
+      "coordinate": [
+        126.982429,
+        37.580352
+      ],
+      "distanceAt": 735.2,
+      "elapsedSeconds": 103.10000000000001
+    },
+    {
+      "id": 5,
+      "at": 0.35745946365903514,
+      "road": "북촌로5나길",
+      "action": "left",
+      "modifier": "left",
+      "coordinate": [
+        126.982172,
+        37.581075
+      ],
+      "distanceAt": 838.1,
+      "elapsedSeconds": 132.4
+    },
+    {
+      "id": 6,
+      "at": 0.37945196535309456,
+      "road": "북촌로5가길",
+      "action": "right",
+      "modifier": "right",
+      "coordinate": [
+        126.981593,
+        37.581022
+      ],
+      "distanceAt": 889.8000000000001,
+      "elapsedSeconds": 145.6
+    },
+    {
+      "id": 7,
+      "at": 0.40919895588513483,
+      "road": "삼청로",
+      "action": "right",
+      "modifier": "right",
+      "coordinate": [
+        126.981115,
+        37.581496
+      ],
+      "distanceAt": 959.5000000000001,
+      "elapsedSeconds": 164.1
+    },
+    {
+      "id": 8,
+      "at": 1,
+      "road": "삼청로",
+      "action": "arrive",
+      "modifier": "",
+      "coordinate": [
+        126.983879,
+        37.590746
+      ],
+      "distanceAt": 2343.2,
+      "elapsedSeconds": 288.6
+    }
+  ]
+}

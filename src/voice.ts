@@ -12,7 +12,7 @@ interface Recognition {
 }
 declare global {interface Window {
  SpeechRecognition?:new()=>Recognition;webkitSpeechRecognition?:new()=>Recognition;
- NoruNative?:{speak:(text:string)=>void;listen:()=>void;stopListening:()=>void};
+ NoruNative?:{speak:(text:string)=>void;listen:()=>void;stopListening:()=>void;requestNavigationState?:()=>void};
  noruVoiceResult?:(text:string)=>void;noruVoiceError?:(text:string)=>void;
 }}
 export function useVoice(onCommand:(text:string)=>void,enabled:boolean){
