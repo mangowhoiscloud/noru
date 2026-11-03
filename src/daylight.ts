@@ -1,0 +1,1 @@
+export function daylight(hour:number){const angle=(hour-6)/24*Math.PI*2,altitude=Math.sin(angle);const day=Math.max(0,Math.min(1,(altitude+.13)/.38)),dusk=Math.max(0,1-Math.abs(altitude)/.36);return{angle,altitude,day,night:1-day,dusk};}

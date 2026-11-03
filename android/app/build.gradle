@@ -1,0 +1,8 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'ai.mangowhois.noru'
+ compileSdk 34
+ defaultConfig { applicationId 'ai.mangowhois.noru'; minSdk 28; targetSdk 34; versionCode 1; versionName '0.1.0' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
+}
+dependencies { implementation 'ai.pleos.playground:TextToSpeech:3.3.1'; implementation 'ai.pleos.playground:SpeechToText:3.3.1'; compileOnly files("${android.sdkDirectory}/platforms/android-34/optional/android.car.jar") }

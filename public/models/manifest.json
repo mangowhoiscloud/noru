@@ -1,0 +1,135 @@
+{
+  "title": "Noru original animal pack",
+  "version": 2,
+  "license": "CC0-1.0",
+  "created": "2026-11-03",
+  "animals": [
+    {
+      "id": "noru",
+      "name": "모리",
+      "kind": "숲의 노루",
+      "url": "noru.glb",
+      "flying": false,
+      "dimensions": [
+        1.6657848584587318,
+        2.7239999999999998,
+        2.2150388658844964
+      ],
+      "minY": -2.7755575615628914e-17,
+      "footprintRadius": 1.39577822728377,
+      "clips": [
+        "Idle",
+        "Walk"
+      ]
+    },
+    {
+      "id": "rabbit",
+      "name": "달리",
+      "kind": "달빛 토끼",
+      "url": "rabbit.glb",
+      "flying": false,
+      "dimensions": [
+        1.22,
+        2.7572543194729446,
+        1.4649999999999999
+      ],
+      "minY": 0,
+      "footprintRadius": 0.9706312379065491,
+      "clips": [
+        "Idle",
+        "Walk"
+      ]
+    },
+    {
+      "id": "seed",
+      "name": "솔솔",
+      "kind": "작은 숲 정령",
+      "url": "seed.glb",
+      "flying": false,
+      "dimensions": [
+        1.58,
+        2.0904901213953924,
+        1.3450000000000002
+      ],
+      "minY": 0,
+      "footprintRadius": 1.1207698247187066,
+      "clips": [
+        "Idle",
+        "Walk"
+      ]
+    },
+    {
+      "id": "snow",
+      "name": "설이",
+      "kind": "눈꽃 노루",
+      "url": "snow.glb",
+      "flying": false,
+      "dimensions": [
+        1.6657848584587318,
+        2.7239999999999998,
+        2.2150388658844964
+      ],
+      "minY": -2.7755575615628914e-17,
+      "footprintRadius": 1.39577822728377,
+      "clips": [
+        "Idle",
+        "Walk"
+      ]
+    },
+    {
+      "id": "unicorn",
+      "name": "루미",
+      "kind": "유니콘 노루",
+      "url": "unicorn.glb",
+      "flying": false,
+      "dimensions": [
+        1.6657848584587318,
+        2.9491704494214144,
+        2.2150388658844964
+      ],
+      "minY": -2.7755575615628914e-17,
+      "footprintRadius": 1.39577822728377,
+      "clips": [
+        "Idle",
+        "Walk"
+      ]
+    },
+    {
+      "id": "squirrel",
+      "name": "도토",
+      "kind": "도토리 다람쥐",
+      "url": "squirrel.glb",
+      "flying": false,
+      "dimensions": [
+        1.3220791142879809,
+        2.282929553985596,
+        2.075879805088043
+      ],
+      "minY": 0,
+      "footprintRadius": 1.4369560094660607,
+      "clips": [
+        "Idle",
+        "Walk"
+      ]
+    },
+    {
+      "id": "flying",
+      "name": "나래",
+      "kind": "하늘 날다람쥐",
+      "url": "flying.glb",
+      "flying": true,
+      "dimensions": [
+        2.9000000953674316,
+        1.5349728060091048,
+        2.8449999999999998
+      ],
+      "minY": 0.22999999999999998,
+      "footprintRadius": 2.2726636658957653,
+      "clips": [
+        "Idle",
+        "Glide"
+      ]
+    }
+  ],
+  "animation": "Rigid node animation clips (Idle and Walk or Glide). The app additionally moves creatures along validated ground paths. The flying squirrel needs a flight-height transform; no terrain is embedded."
+}

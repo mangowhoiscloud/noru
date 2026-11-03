@@ -1,0 +1,44 @@
+.install-identity{display:flex;align-items:center;gap:16px;margin:4px 0 26px}
+.install-identity img{border-radius:17px}
+.install-identity strong{display:block;font-family:'Gowun Dodum',sans-serif;font-size:26px;font-weight:400}
+.install-identity span{display:block;font-size:13px;color:#70816a;margin-top:5px}
+.offline-readiness{display:flex;align-items:flex-start;gap:12px;background:#edf1e7;padding:18px;border-radius:17px;margin:20px 0;color:#75836d}
+.offline-readiness.is-ready{color:#3b6748;background:#e9f0df}
+.offline-readiness>svg{margin-top:1px}
+.offline-readiness strong{font-size:14px;line-height:1.6;font-weight:600}
+.offline-readiness p{font-size:12px;line-height:1.7;margin-top:6px;color:#718166}
+.install-action{margin:22px 0}
+.install-steps h3{font-size:16px;font-weight:600;margin:26px 0 12px}
+.install-steps ol{margin:0;padding-left:22px;color:#667b5e}
+.install-steps li{font-size:14px;line-height:1.8;padding:6px 0 6px 3px}
+.pwa-error{font-size:13px;line-height:1.7;color:#946535;margin:16px 0}
+.install-complete{display:flex;align-items:center;gap:10px;line-height:1.7;font-size:14px;color:#4f724c;padding:12px 0}
+.pwa-update{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+.pwa-update p{font-size:13px;line-height:1.7}
+.pwa-entry{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:17px 16px;border-radius:15px;background:#eaf0df;margin:0 0 24px;min-height:72px}
+.pwa-entry strong{display:block;font-size:14px;font-weight:550}
+.pwa-entry small{display:block;font-size:12px;color:#75876a;margin-top:6px}
+.offline-label{display:flex;align-items:center;gap:8px;font-size:12px;color:#6d805f;line-height:1.6;margin:0 0 16px}
+.offline{background:radial-gradient(ellipse at 50% 35%,#f7f8e9,#dce7d1)}
+.offline .scene-caption,.offline .nearby-card,.offline .map-tools,.offline .mode-badge,.offline .voice-control,.offline .desktop-audio{display:none}
+.offline-home{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(360px,calc(100% - 40px));text-align:center;color:#56754e}
+.offline-home h1{font:400 32px/1.5 'Gowun Dodum',sans-serif;margin:20px 0 10px}
+.offline-home p{font-size:14px;line-height:1.8;margin-bottom:24px}
+.offline-home .text-button{margin-top:12px}
+.mobile-nav.offline-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.compact .offline-readiness{padding:16px}
+.compact .install-steps li{font-size:15px}
+.compact .pwa-entry{min-height:76px}
+.compact .pwa-entry strong{font-size:15px}
+.compact .offline-home{top:46%}
+@media(orientation:landscape) and (max-height:550px){
+ .compact .offline-home{top:45%;width:360px}
+ .compact .offline-home>svg{display:none}
+ .compact .offline-home h1{font-size:26px;margin:0 0 8px}
+ .compact .offline-home p{margin-bottom:12px}
+ .compact .offline-home .primary-button{width:220px;margin:auto}
+ .compact .offline-nav{width:240px}
+}
+
+.brand-mark{overflow:hidden}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:cover}

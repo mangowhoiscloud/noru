@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.wrangler/
+.env*
+*.tsbuildinfo
+android/.gradle/
+android/**/build/
+android/local.properties
+evidence/
+.DS_Store
+*.log
+*.jks
+*.keystore
+tools/probe-oai-realtime.mjs
