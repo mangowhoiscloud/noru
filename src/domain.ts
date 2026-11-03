@@ -10,8 +10,9 @@ export const FRIENDS = [
 ];
 export interface Capture { id:Species; date:string; place:string; }
 export interface Trip { id:string; date:string; distanceKm:number; minutes:number; friends:number; }
-export interface Profile { version:1; name:string; xp:number; captures:Capture[]; trips:Trip[]; autoCollect:boolean; voice:boolean; }
-export const freshProfile = ():Profile => ({version:1,name:'숲길 여행자',xp:0,captures:[],trips:[],autoCollect:true,voice:true});
+export interface Profile { version:1; profileId:string; name:string; xp:number; captures:Capture[]; trips:Trip[]; autoCollect:boolean; voice:boolean; }
+const validProfileId=(id:unknown):id is string=>typeof id==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+export const freshProfile = ():Profile => ({version:1,profileId:crypto.randomUUID(),name:'숲길 여행자',xp:0,captures:[],trips:[],autoCollect:true,voice:true});
 export const levelOf = (xp:number) => Math.floor(xp / 200)+1;
 export function parseProfile(raw:string|null):Profile {
   if(!raw)return freshProfile();
@@ -21,8 +22,20 @@ export function parseProfile(raw:string|null):Profile {
     const ids=new Set<string>();
     const captures=p.captures.filter((c:Capture)=>{if(!FRIENDS.some(f=>f.id===c.id)||ids.has(c.id)||typeof c.date!=='string'||typeof c.place!=='string')return false;ids.add(c.id);return true;});
     const trips=p.trips.filter((t:Trip)=>typeof t.id==='string'&&typeof t.date==='string'&&Number.isFinite(t.distanceKm)&&t.distanceKm>=0&&Number.isFinite(t.minutes)&&t.minutes>=0&&Number.isFinite(t.friends)).slice(-100);
-    return {version:1,name:p.name.slice(0,20)||'숲길 여행자',xp:Math.min(p.xp,100000),captures,trips,autoCollect:p.autoCollect!==false,voice:p.voice!==false};
+    return {version:1,profileId:validProfileId(p.profileId)?p.profileId:crypto.randomUUID(),name:p.name.slice(0,20)||'숲길 여행자',xp:Math.min(p.xp,100000),captures,trips,autoCollect:p.autoCollect!==false,voice:p.voice!==false};
   }catch{return freshProfile();}
+}
+export function importProfile(raw:string):Profile {
+  const invalid=()=>new Error('노루에서 저장한 기록 파일을 선택해 주세요.');
+  if(raw.length>1024*1024)throw invalid();
+  let p;try{p=JSON.parse(raw);}catch{throw invalid();}
+  const date=(value:unknown)=>typeof value==='string'&&Number.isFinite(Date.parse(value));
+  if(!p||p.version!==1||typeof p.name!=='string'||!Number.isInteger(p.xp)||p.xp<0||p.xp>100000||!Array.isArray(p.captures)||!Array.isArray(p.trips)||p.captures.length>FRIENDS.length||p.trips.length>100)throw invalid();
+  if(p.profileId!==undefined&&!validProfileId(p.profileId))throw invalid();
+  const ids=new Set<string>(),trips=new Set<string>();
+  for(const c of p.captures){if(!c||!FRIENDS.some(f=>f.id===c.id)||ids.has(c.id)||!date(c.date)||typeof c.place!=='string')throw invalid();ids.add(c.id);}
+  for(const t of p.trips){if(!t||typeof t.id!=='string'||!t.id||trips.has(t.id)||!date(t.date)||!Number.isFinite(t.distanceKm)||t.distanceKm<0||!Number.isFinite(t.minutes)||t.minutes<0||!Number.isInteger(t.friends)||t.friends<0||t.friends>FRIENDS.length)throw invalid();trips.add(t.id);}
+  return parseProfile(raw);
 }
 export function collect(profile:Profile,id:Species):Profile {
   const friend=FRIENDS.find(f=>f.id===id)!;
