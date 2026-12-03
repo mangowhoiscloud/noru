@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/noru-social.png" alt="노루 · 함께 떠나는 숲길 — 길 위의 만남을 우리 마당으로" width="840">
+</p>
+
 # 노루 · 함께 떠나는 숲길
 
 비공개 소스: [mangowhoiscloud/noru](https://github.com/mangowhoiscloud/noru)
