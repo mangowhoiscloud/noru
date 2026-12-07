@@ -100,4 +100,4 @@ NaviHelper는 Android 서비스 연결입니다. 정적 웹 배포만으로 이 
 - `native-callbacks.log`: 노루의 SDK 연결·상태·회전 콜백 및 음성 SDK 초기화 기록입니다.
 - `webview-bridge-receipt.json`: 실제 WebView에서 수신한 이벤트 수와 최초·최종 데이터입니다.
 
-이전 자료는 `/Users/mango/workspace/Roaddy/docs/Pleos_기능별/F-NAV-04_NaviHelper_안내_상태_정보_읽기.md`, `/Users/mango/workspace/bumpy-bloom/hyundai-contest/sdk-validation/runs/20261103-current-emulator-audit/검증결과.md`, 같은 폴더의 `roaddy-route-summary.json`입니다. 기존 원본은 수정하지 않았습니다.
+이전 로컬 검증 기록(NaviHelper 안내 상태 읽기 메모, 2026-11-03 에뮬레이터 감사, 경로 요약 JSON)은 로컬 작업공간에만 보관하며 원본은 수정하지 않았습니다.
